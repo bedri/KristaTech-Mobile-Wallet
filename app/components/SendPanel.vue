@@ -301,7 +301,7 @@ function triggerQrScan() {
             class="wallet-input font-mono text-xs"
             aria-describedby="mob-send-to-hint"
             data-error="mob-send-to-err"
-            placeholder="KT... or kt1p..."
+            placeholder="KT..., kt1q..., or kt1p..."
           />
           <div id="mob-send-to-err" class="error-msg">
             <span role="img" aria-label="Error">⚠</span> {{ t('recipientError') }}

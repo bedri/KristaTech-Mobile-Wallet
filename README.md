@@ -11,7 +11,7 @@ Non-custodial mobile and Progressive Web App (PWA) light wallet for **KristaTech
   - OS Deep-Link handling (`krista:` and `kristatech:` payment URIs via `App.appUrlOpen`)
 - **6-Digit Quick PIN + Instant Background Auto-Lock:** Encrypts only the master vault password using AES-256-GCM + PBKDF2 keyed by a 6-digit PIN; auto-wipes the PIN envelope after 5 wrong attempts and falls back to Vault Password.
 - **Built-In QR Camera Scanner:** Live camera QR decoding (`BarcodeDetector` + `jsQR`) plus offline QR image upload decoding.
-- **PoL Coin-Lock Protection & Taproot:** Clear spendable vs PoL-locked vs immature balance separation, `KT...` P2PKH and `kt1p...` Taproot/MESCAL addresses, BIP174 PSBT tools, and BIP38 cold paper-key encryption/decryption.
+- **PoL Coin-Lock Protection & SegWit / Taproot (Core v2.3.1.0 / Proto 71009):** Clear spendable vs PoL-locked vs immature balance separation, `KT...` P2PKH, `kt1q...` Native SegWit v0, and `kt1p...` Taproot/MESCAL addresses, BIP174 PSBT tools, and BIP38 cold paper-key encryption/decryption.
 - **17-Language UI & Plain-Language Glossary:** Localized across all 17 KRISTA glossary languages (`tr, en, de, es, fr, it, nl, pt, pl, ru, zh, ja, ko, sv, no, da, hr`).
 
 ## Development & Build Commands
