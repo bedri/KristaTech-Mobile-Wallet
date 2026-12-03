@@ -8,7 +8,7 @@ android {
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
-        versionName "1.0"
+        versionName "0.1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -16,8 +16,31 @@ android {
             ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    def keystorePropertiesFile = rootProject.file("keystore.properties")
+    def keystoreProperties = new Properties()
+    if (keystorePropertiesFile.exists()) {
+        keystorePropertiesFile.withInputStream { keystoreProperties.load(it) }
+    }
+    def releaseStoreFilePath = keystoreProperties.getProperty("storeFile") ?: System.getenv("KRISTA_KEYSTORE_FILE")
+    def releaseStorePassword = keystoreProperties.getProperty("storePassword") ?: System.getenv("KRISTA_KEYSTORE_PASSWORD")
+    def releaseKeyAlias = keystoreProperties.getProperty("keyAlias") ?: System.getenv("KRISTA_KEY_ALIAS")
+    def releaseKeyPassword = keystoreProperties.getProperty("keyPassword") ?: System.getenv("KRISTA_KEY_PASSWORD")
+
+    signingConfigs {
+        release {
+            if (releaseStoreFilePath) {
+                storeFile file(releaseStoreFilePath)
+                storePassword releaseStorePassword
+                keyAlias releaseKeyAlias
+                keyPassword releaseKeyPassword
+            }
+        }
+    }
     buildTypes {
         release {
+            if (releaseStoreFilePath) {
+                signingConfig signingConfigs.release
+            }
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'

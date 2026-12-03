@@ -105,6 +105,12 @@ function configureIosPlist() {
     changed = true;
   }
 
+  if (!plist.includes('ITSAppUsesNonExemptEncryption')) {
+    const encryptionEntry = `\t<key>ITSAppUsesNonExemptEncryption</key>\n\t<false/>\n`;
+    plist = plist.replace('</dict>\n</plist>', `${encryptionEntry}</dict>\n</plist>`);
+    changed = true;
+  }
+
   if (changed) {
     fs.writeFileSync(plistPath, plist, 'utf8');
     console.log('[cap:configure] Updated ios/App/App/Info.plist');

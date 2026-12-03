@@ -103,6 +103,23 @@ describe('KRISTA Mobile PWA, Capacitor 6 Native Platforms & Store Release Audit'
     );
     assert.match(buildGradle, /minifyEnabled true/);
     assert.match(buildGradle, /shrinkResources true/);
+    assert.match(buildGradle, /signingConfigs/);
+    assert.match(buildGradle, /keystore\.properties/);
+
+    const variablesGradle = fs.readFileSync(
+      path.join(rootDir, 'android/variables.gradle'),
+      'utf8'
+    );
+    assert.match(variablesGradle, /compileSdkVersion\s*=\s*35/);
+    assert.match(variablesGradle, /targetSdkVersion\s*=\s*35/);
+
+    const androidGitignore = fs.readFileSync(
+      path.join(rootDir, 'android/.gitignore'),
+      'utf8'
+    );
+    assert.match(androidGitignore, /^keystore\.properties$/m);
+    assert.match(androidGitignore, /^\*\.jks$/m);
+    assert.match(androidGitignore, /^\*\.keystore$/m);
 
     const appDelegate = fs.readFileSync(
       path.join(rootDir, 'ios/App/App/AppDelegate.swift'),
@@ -125,6 +142,18 @@ describe('KRISTA Mobile PWA, Capacitor 6 Native Platforms & Store Release Audit'
     assert.match(iosPlist, /NSCameraUsageDescription/);
     assert.match(iosPlist, /<string>krista<\/string>/);
     assert.match(iosPlist, /<string>kristatech<\/string>/);
+    assert.match(iosPlist, /<key>ITSAppUsesNonExemptEncryption<\/key>/);
+    assert.match(iosPlist, /<key>ITSAppUsesNonExemptEncryption<\/key>\s*<false\/>/);
+
+    for (const nativeHtmlRel of [
+      'android/app/src/main/assets/public/index.html',
+      'ios/App/App/public/index.html'
+    ]) {
+      const nativeHtmlPath = path.join(rootDir, nativeHtmlRel);
+      assert.ok(fs.existsSync(nativeHtmlPath), `Missing synced native HTML: ${nativeHtmlRel}`);
+      const nativeHtml = fs.readFileSync(nativeHtmlPath, 'utf8');
+      assert.doesNotMatch(nativeHtml, /localhost|127\.0\.0\.1|kristatech\.org/);
+    }
 
     assert.ok(
       fs.existsSync(path.join(rootDir, 'ios/App/App/public/index.html')),

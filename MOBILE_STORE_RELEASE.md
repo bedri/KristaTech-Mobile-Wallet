@@ -1,6 +1,6 @@
 # KRISTA Mobile Wallet — App Store, Google Play & PWA Release Checklist
 
-> Last Updated: 2026-11-22  
+> Last Updated: 2026-12-03  
 > Package ID: `org.kristatech.wallet` · Version: `0.1.0`
 
 ---
@@ -21,14 +21,12 @@
 ## 2. Google Play (Android / Capacitor 6)
 
 ### Prerequisites on Build Workstation
-- Android SDK + JDK 17 (`JAVA_HOME` configured) + Android Studio / Gradle.
+- Android SDK **API 35** (`compileSdkVersion = 35`, `targetSdkVersion = 35`, AGP `8.7.2`, Gradle `8.9`) + JDK 17+ (`JAVA_HOME` configured) + Android Studio / Gradle.
 - Run asset generation and Capacitor Android sync:
   ```bash
   npm run assets
   npm run typecheck
-  npm run generate
-  npm run cap:configure
-  npm run cap:sync:android
+  npm run cap:prepare
   ```
 - Verified in [`android/app/src/main/AndroidManifest.xml`](android/app/src/main/AndroidManifest.xml):
   - `android.permission.CAMERA` (for live QR scanning)
@@ -36,7 +34,7 @@
   - Adaptive & legacy mipmaps in `android/app/src/main/res/mipmap-*`
 
 ### Release Bundle (.aab)
-1. Open `android/` in Android Studio (`npx cap open android`) or configure `keystore.properties` in `android/` for release signing.
+1. Copy [`android/keystore.properties.example`](android/keystore.properties.example) to `android/keystore.properties` (git-ignored) and fill in your release keystore path & credentials — or set environment variables `KRISTA_KEYSTORE_FILE`, `KRISTA_KEYSTORE_PASSWORD`, `KRISTA_KEY_ALIAS`, `KRISTA_KEY_PASSWORD`.
 2. Build signed App Bundle:
    ```bash
    cd android && ./gradlew bundleRelease
@@ -65,8 +63,8 @@
   - AppIcon `1024x1024` in `ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png`.
 
 ### App Store Connect Notes
-- Set Apple Developer Signing Team in `ios/App/App.xcodeproj`.
-- **Export Compliance:** Uses standard OS TLS and local WebCrypto AES-GCM/PBKDF2 only (`ITSAppUsesNonExemptEncryption` declaration per App Store rules).
+- Set Apple Developer Signing Team in `ios/App/App.xcodeproj` (`DEVELOPMENT_TEAM`) or pass `xcodebuild -workspace ios/App/App.xcworkspace -scheme App DEVELOPMENT_TEAM=<TEAM_ID> archive`.
+- **Export Compliance:** Declared in `ios/App/App/Info.plist` with `<key>ITSAppUsesNonExemptEncryption</key><false/>` (standard OS TLS and local WebCrypto AES-GCM/PBKDF2 only).
 - **Optional Future Enhancement:** Biometric FaceID/TouchID wrapper (`@aparajita/capacitor-biometric-auth`) can unlock the encrypted Quick PIN envelope without changing core vault cryptography.
 
 ---
