@@ -73,5 +73,5 @@
 
 ## 4. Public Privacy Policy Requirement
 
-Before submitting to Google Play or Apple App Store, publish the public privacy policy page at:
-- `https://kristatech.org/privacy/mobile-wallet`
+Before submitting to Google Play or Apple App Store, ensure the public privacy policy page is live at:
+- `https://kristalteknoloji.com/privacy`

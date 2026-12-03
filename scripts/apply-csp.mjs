@@ -31,6 +31,10 @@ function collectScriptHashes(html) {
 
 function buildCspValue(scriptHashes) {
   const scriptSrc = ["'self'", ...scriptHashes].join(' ');
+  const connectSrc =
+    process.env.ALLOW_LOCALHOST_CSP === 'true'
+      ? "connect-src 'self' wss: https: ws://127.0.0.1:* ws://localhost:* http://127.0.0.1:* http://localhost:*"
+      : "connect-src 'self' wss: https:";
   return [
     "default-src 'self'",
     `script-src ${scriptSrc}`,
@@ -38,7 +42,7 @@ function buildCspValue(scriptHashes) {
     "img-src 'self' data: blob:",
     "font-src 'self' data:",
     "media-src 'self' blob:",
-    "connect-src 'self' wss: https: ws://127.0.0.1:* ws://localhost:* http://127.0.0.1:* http://localhost:*",
+    connectSrc,
     "object-src 'none'",
     "base-uri 'none'",
     "form-action 'self'"
