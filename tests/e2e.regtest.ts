@@ -22,7 +22,8 @@ import {
   verifyTransactionSpv
 } from '../app/utils/walletCore.ts';
 
-const KRISTATECHD_BIN = '/home/bedri/Coin-Projects/KristaTech-KRISTA/src/kristatechd';
+const KRISTATECHD_BIN =
+  process.env.KRISTATECHD_BIN ?? '/home/bedri/Coin-Projects/KristaTech-KRISTA/src/kristatechd';
 const RPC_USER = 'mobe2e';
 const RPC_PASS = 'mobe2epass';
 

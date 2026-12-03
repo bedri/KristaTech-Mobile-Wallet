@@ -119,7 +119,7 @@ const EN_UI = Object.freeze({
   advancedOptions: 'Advanced Options (Memo / PoL Time-Lock)',
   opReturnMemoLabel: 'On-Chain Data Note (OP_RETURN, optional)',
   opReturn1000xWarn:
-    'Protocol Notice: KRISTA applies a 1000x relay fee multiplier to OP_RETURN transactions (~0.02+ KRISTA). Leave empty for normal transfers.',
+    'Protocol Notice: Embedded OP_RETURN memos are limited to 80 bytes (Core MAX_OP_RETURN_RELAY = 83 bytes) and pay standard network relay fees. Leave empty for normal transfers.',
   polLockHeightLabel: 'PoL Time-Lock Until Block Height (optional)',
   polLockHint: 'Current tip: #{tip}. Coins remain unspendable until the target block height.',
   reviewSendBtn: 'Review Transaction',
@@ -319,7 +319,7 @@ const TR_UI: Readonly<Record<MobileUiKey, string>> = Object.freeze({
   advancedOptions: 'Gelişmiş Seçenekler (Not / PoL Vadeli Kilit)',
   opReturnMemoLabel: 'Zincir İçi Veri Notu (OP_RETURN, isteğe bağlı)',
   opReturn1000xWarn:
-    'Protokol Uyarısı: KRISTA, OP_RETURN içeren işlemlerde 1000x röle ücreti (~0.02+ KRISTA) uygular. Normal gönderimler için boş bırakın.',
+    'Protokol Uyarısı: İşlem içi OP_RETURN notları en fazla 80 baytla (Core MAX_OP_RETURN_RELAY = 83 bayt) sınırlıdır ve standart ağ ücreti öder. Normal gönderimler için boş bırakın.',
   polLockHeightLabel: 'PoL Blok Kilidi Hedefi (isteğe bağlı)',
   polLockHint: 'Güncel blok: #{tip}. Coinler hedef blok yüksekliğine kadar harcanamaz.',
   reviewSendBtn: 'İşlemi İncele',
